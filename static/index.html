@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Exam Score Predictor · MLR Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="bg-accent" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+          </svg>
+        </div>
+        <div>
+          <h1>Student Exam Score Predictor</h1>
+          <p class="subtitle">Multiple Linear Regression · Probability &amp; Statistics</p>
+        </div>
+      </div>
+
+      <div class="telemetry" aria-label="Model evaluation metrics">
+        <div class="metric-pill">
+          <span class="metric-label">Test R²</span>
+          <span class="metric-value" id="metric-r2">0.7696</span>
+        </div>
+        <div class="metric-pill">
+          <span class="metric-label">Test MAE</span>
+          <span class="metric-value" id="metric-mae">0.45</span>
+        </div>
+        <div class="metric-pill">
+          <span class="metric-label">Features</span>
+          <span class="metric-value">19</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Quick Presets Bar -->
+    <section class="presets-bar card" aria-label="Quick student profile presets">
+      <div class="presets-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        </svg>
+        <span>Quick Profiles:</span>
+      </div>
+      <div class="presets-actions">
+        <button type="button" class="preset-btn" data-preset="default">Dataset Median</button>
+        <button type="button" class="preset-btn" data-preset="high">High Achiever</button>
+        <button type="button" class="preset-btn" data-preset="example">Prompt Example</button>
+        <button type="button" class="preset-btn" data-preset="support">Needs Support</button>
+      </div>
+    </section>
+
+    <div class="dashboard-grid">
+      <!-- Left Column: 19-Feature Student Form -->
+      <form id="prediction-form" class="form-column" novalidate>
+        <div id="error-banner" class="error-banner hidden" role="alert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+          <span id="error-message">Please check your inputs and try again.</span>
+          <button type="button" id="error-dismiss" class="icon-close" aria-label="Dismiss error">&times;</button>
+        </div>
+
+        <!-- Section 1: Academic Performance -->
+        <section class="card form-section">
+          <div class="section-header">
+            <div class="section-icon indigo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+              </svg>
+            </div>
+            <div>
+              <h2>Academic Performance</h2>
+              <p>Core study habits, attendance, and prior exam performance</p>
+            </div>
+          </div>
+
+          <div class="fields-grid">
+            <!-- Hours_Studied -->
+            <div class="field-group span-2">
+              <div class="field-header">
+                <label for="Hours_Studied">Weekly Study Hours</label>
+                <div class="number-badge">
+                  <input type="number" id="Hours_Studied_num" min="0" max="60" step="1" value="20" aria-label="Weekly Study Hours numeric value" />
+                  <span>hrs/wk</span>
+                </div>
+              </div>
+              <input type="range" id="Hours_Studied" name="Hours_Studied" min="0" max="44" step="1" value="20" />
+              <div class="range-scale"><span>0</span><span>20 (median)</span><span>44 hrs</span></div>
+            </div>
+
+            <!-- Attendance -->
+            <div class="field-group span-2">
+              <div class="field-header">
+                <label for="Attendance">Class Attendance</label>
+                <div class="number-badge">
+                  <input type="number" id="Attendance_num" min="0" max="100" step="1" value="80" aria-label="Class Attendance numeric value" />
+                  <span>%</span>
+                </div>
+              </div>
+              <input type="range" id="Attendance" name="Attendance" min="50" max="100" step="1" value="80" />
+              <div class="range-scale"><span>50%</span><span>80% (median)</span><span>100%</span></div>
+            </div>
+
+            <!-- Previous_Scores -->
+            <div class="field-group span-2">
+              <div class="field-header">
+                <label for="Previous_Scores">Previous Exam Scores</label>
+                <div class="number-badge">
+                  <input type="number" id="Previous_Scores_num" min="0" max="100" step="1" value="75" aria-label="Previous Exam Scores numeric value" />
+                  <span>pts</span>
+                </div>
+              </div>
+              <input type="range" id="Previous_Scores" name="Previous_Scores" min="40" max="100" step="1" value="75" />
+              <div class="range-scale"><span>40</span><span>75 (median)</span><span>100</span></div>
+            </div>
+
+            <!-- Tutoring_Sessions -->
+            <div class="field-group">
+              <div class="field-header">
+                <label for="Tutoring_Sessions">Tutoring Sessions / Month</label>
+                <div class="number-badge">
+                  <input type="number" id="Tutoring_Sessions_num" min="0" max="20" step="1" value="1" aria-label="Tutoring Sessions numeric value" />
+                </div>
+              </div>
+              <input type="range" id="Tutoring_Sessions" name="Tutoring_Sessions" min="0" max="8" step="1" value="1" />
+              <div class="range-scale"><span>0</span><span>4</span><span>8</span></div>
+            </div>
+
+            <!-- Motivation_Level -->
+            <div class="field-group">
+              <label for="Motivation_Level">Motivation Level</label>
+              <select id="Motivation_Level" name="Motivation_Level">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+
+            <!-- Learning_Disabilities -->
+            <div class="field-group">
+              <label for="Learning_Disabilities">Learning Disabilities</label>
+              <select id="Learning_Disabilities" name="Learning_Disabilities">
+                <option value="No" selected>No</option>
+                <option value="Yes">Yes</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Personal & Lifestyle -->
+        <section class="card form-section">
+          <div class="section-header">
+            <div class="section-icon teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+            <div>
+              <h2>Personal &amp; Lifestyle</h2>
+              <p>Sleep, physical activity, extracurriculars, and commute</p>
+            </div>
+          </div>
+
+          <div class="fields-grid">
+            <!-- Sleep_Hours -->
+            <div class="field-group">
+              <div class="field-header">
+                <label for="Sleep_Hours">Sleep Hours / Night</label>
+                <div class="number-badge">
+                  <input type="number" id="Sleep_Hours_num" min="0" max="16" step="0.5" value="7" aria-label="Sleep Hours numeric value" />
+                  <span>hrs</span>
+                </div>
+              </div>
+              <input type="range" id="Sleep_Hours" name="Sleep_Hours" min="4" max="10" step="0.5" value="7" />
+              <div class="range-scale"><span>4h</span><span>7h</span><span>10h</span></div>
+            </div>
+
+            <!-- Physical_Activity -->
+            <div class="field-group">
+              <div class="field-header">
+                <label for="Physical_Activity">Physical Activity (hrs/wk)</label>
+                <div class="number-badge">
+                  <input type="number" id="Physical_Activity_num" min="0" max="14" step="1" value="3" aria-label="Physical Activity numeric value" />
+                  <span>hrs</span>
+                </div>
+              </div>
+              <input type="range" id="Physical_Activity" name="Physical_Activity" min="0" max="6" step="1" value="3" />
+              <div class="range-scale"><span>0</span><span>3</span><span>6</span></div>
+            </div>
+
+            <!-- Extracurricular_Activities -->
+            <div class="field-group">
+              <label for="Extracurricular_Activities">Extracurricular Activities</label>
+              <select id="Extracurricular_Activities" name="Extracurricular_Activities">
+                <option value="Yes" selected>Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+
+            <!-- Distance_from_Home -->
+            <div class="field-group">
+              <label for="Distance_from_Home">Distance from Home</label>
+              <select id="Distance_from_Home" name="Distance_from_Home">
+                <option value="Near" selected>Near</option>
+                <option value="Moderate">Moderate</option>
+                <option value="Far">Far</option>
+              </select>
+            </div>
+
+            <!-- Gender -->
+            <div class="field-group">
+              <label for="Gender">Gender</label>
+              <select id="Gender" name="Gender">
+                <option value="Male" selected>Male</option>
+                <option value="Female">Female</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Learning Environment & Family -->
+        <section class="card form-section">
+          <div class="section-header">
+            <div class="section-icon amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg>
+            </div>
+            <div>
+              <h2>Learning Environment &amp; Family</h2>
+              <p>School resources, family support, and peer environment</p>
+            </div>
+          </div>
+
+          <div class="fields-grid">
+            <div class="field-group">
+              <label for="Parental_Involvement">Parental Involvement</label>
+              <select id="Parental_Involvement" name="Parental_Involvement">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="Access_to_Resources">Access to Resources</label>
+              <select id="Access_to_Resources" name="Access_to_Resources">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="Teacher_Quality">Teacher Quality</label>
+              <select id="Teacher_Quality" name="Teacher_Quality">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="Peer_Influence">Peer Influence</label>
+              <select id="Peer_Influence" name="Peer_Influence">
+                <option value="Negative">Negative</option>
+                <option value="Neutral">Neutral</option>
+                <option value="Positive" selected>Positive</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="School_Type">School Type</label>
+              <select id="School_Type" name="School_Type">
+                <option value="Public" selected>Public</option>
+                <option value="Private">Private</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="Internet_Access">Internet Access</label>
+              <select id="Internet_Access" name="Internet_Access">
+                <option value="Yes" selected>Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="Family_Income">Family Income</label>
+              <select id="Family_Income" name="Family_Income">
+                <option value="Low" selected>Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="Parental_Education_Level">Parental Education Level</label>
+              <select id="Parental_Education_Level" name="Parental_Education_Level">
+                <option value="High School" selected>High School</option>
+                <option value="College">College</option>
+                <option value="Postgraduate">Postgraduate</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+          <button type="submit" id="predict-btn" class="btn btn-primary">
+            <span class="btn-spinner hidden" aria-hidden="true"></span>
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+            <span class="btn-text">Predict Exam Score</span>
+          </button>
+
+          <button type="button" id="reset-btn" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="1 4 1 10 7 10" />
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+            </svg>
+            <span>Reset Form</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Right Column: Sticky Result & Score Gauge -->
+      <aside class="result-column">
+        <div class="card result-card sticky-panel" aria-live="polite">
+          <div class="result-header">
+            <span class="eyebrow">PREDICTED EXAM SCORE</span>
+            <span id="band-pill" class="band-pill neutral">Ready</span>
+          </div>
+
+          <!-- SVG Circular Score Gauge -->
+          <div class="gauge-wrapper">
+            <svg class="gauge-svg" viewBox="0 0 200 200" role="img" aria-label="Predicted exam score gauge">
+              <circle class="gauge-track" cx="100" cy="100" r="82" />
+              <circle id="gauge-progress" class="gauge-progress" cx="100" cy="100" r="82" />
+            </svg>
+            <div class="gauge-center">
+              <div id="score-value" class="score-value">--</div>
+              <div class="score-scale">out of 100</div>
+            </div>
+          </div>
+
+          <p id="band-summary" class="band-summary">
+            Adjust the student parameters on the left and click <strong>Predict Exam Score</strong> to run the trained Multiple Linear Regression model.
+          </p>
+
+          <div id="delta-box" class="delta-box hidden">
+            <span class="delta-label">vs. Dataset Mean (67.24)</span>
+            <span id="delta-value" class="delta-value">+0.00</span>
+          </div>
+
+          <div class="snapshot-grid" id="snapshot-grid">
+            <div class="snapshot-item">
+              <span class="snap-label">Attendance</span>
+              <span class="snap-val" id="snap-attendance">80%</span>
+            </div>
+            <div class="snapshot-item">
+              <span class="snap-label">Study Hours</span>
+              <span class="snap-val" id="snap-hours">20 hrs/wk</span>
+            </div>
+            <div class="snapshot-item">
+              <span class="snap-label">Prev. Score</span>
+              <span class="snap-val" id="snap-prev">75</span>
+            </div>
+            <div class="snapshot-item">
+              <span class="snap-label">Tutoring</span>
+              <span class="snap-val" id="snap-tutoring">1 / mo</span>
+            </div>
+          </div>
+
+          <button type="button" id="another-btn" class="btn btn-outline hidden">
+            Make Another Prediction
+          </button>
+
+          <div class="model-footer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+            <span>Powered directly by <code>predict_exam_score()</code> &amp; <code>mlr_pipeline.joblib</code></span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

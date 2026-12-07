@@ -1,0 +1,53 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:             Exam_Score   R-squared:                       0.717
+Model:                            OLS   Adj. R-squared:                  0.716
+Method:                 Least Squares   F-statistic:                     494.1
+Date:                Sun, 29 Nov 2026   Prob (F-statistic):               0.00
+Time:                        00:41:11   Log-Likelihood:                -11383.
+No. Observations:                5285   AIC:                         2.282e+04
+Df Residuals:                    5257   BIC:                         2.301e+04
+Df Model:                          27                                         
+Covariance Type:            nonrobust                                         
+=========================================================================================================
+                                            coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------------------------
+const                                    41.9195      0.374    111.983      0.000      41.186      42.653
+Hours_Studied                             0.2932      0.005     60.977      0.000       0.284       0.303
+Attendance                                0.1989      0.003     79.403      0.000       0.194       0.204
+Sleep_Hours                              -0.0125      0.020     -0.633      0.527      -0.051       0.026
+Previous_Scores                           0.0490      0.002     24.440      0.000       0.045       0.053
+Tutoring_Sessions                         0.5077      0.023     21.752      0.000       0.462       0.554
+Physical_Activity                         0.1925      0.028      6.887      0.000       0.138       0.247
+Parental_Involvement_Low                 -2.0017      0.084    -23.945      0.000      -2.166      -1.838
+Parental_Involvement_Medium              -1.0694      0.067    -15.927      0.000      -1.201      -0.938
+Access_to_Resources_Low                  -2.1012      0.084    -25.163      0.000      -2.265      -1.937
+Access_to_Resources_Medium               -1.0316      0.067    -15.469      0.000      -1.162      -0.901
+Extracurricular_Activities_Yes            0.5833      0.059      9.924      0.000       0.468       0.698
+Motivation_Level_Low                     -1.0439      0.084    -12.436      0.000      -1.208      -0.879
+Motivation_Level_Medium                  -0.5532      0.077     -7.221      0.000      -0.703      -0.403
+Internet_Access_Yes                       0.9587      0.108      8.917      0.000       0.748       1.169
+Family_Income_Low                        -1.1083      0.080    -13.866      0.000      -1.265      -0.952
+Family_Income_Medium                     -0.6399      0.080     -7.987      0.000      -0.797      -0.483
+Teacher_Quality_Low                      -1.0160      0.106     -9.557      0.000      -1.224      -0.808
+Teacher_Quality_Medium                   -0.5562      0.065     -8.611      0.000      -0.683      -0.430
+School_Type_Public                        0.0172      0.063      0.274      0.784      -0.106       0.140
+Peer_Influence_Neutral                    0.5669      0.078      7.233      0.000       0.413       0.721
+Peer_Influence_Positive                   1.0517      0.078     13.569      0.000       0.900       1.204
+Learning_Disabilities_Yes                -0.8572      0.092     -9.302      0.000      -1.038      -0.677
+Parental_Education_Level_High School     -0.4589      0.067     -6.888      0.000      -0.590      -0.328
+Parental_Education_Level_Postgraduate     0.5147      0.084      6.153      0.000       0.351       0.679
+Distance_from_Home_Moderate               0.3177      0.104      3.041      0.002       0.113       0.523
+Distance_from_Home_Near                   0.8543      0.098      8.725      0.000       0.662       1.046
+Gender_Male                              -0.0257      0.058     -0.441      0.659      -0.140       0.089
+==============================================================================
+Omnibus:                     8669.929   Durbin-Watson:                   1.954
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):          3883964.015
+Skew:                          11.169   Prob(JB):                         0.00
+Kurtosis:                     133.915   Cond. No.                     1.48e+03
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+[2] The condition number is large, 1.48e+03. This might indicate that there are
+strong multicollinearity or other numerical problems.

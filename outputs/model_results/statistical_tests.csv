@@ -1,0 +1,4 @@
+Test,Statistic,p_value,Decision (alpha=0.05),Conclusion
+One-Sample t-test (Exam_Score vs 67.0),4.9236,8.7013e-07,Reject H0,Mean (67.24) differs significantly from 67.0
+"Independent t-test (Internet_Access, equal_var=True)",4.189,2.8385e-05,Reject H0,Yes (67.29) > No (66.54) significantly
+One-Way ANOVA (Parental_Involvement),84.4877,5.8755e-37,Reject H0,At least one Parental_Involvement level differs significantly
